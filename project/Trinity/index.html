@@ -224,6 +224,12 @@
   </div>
 </footer>
 
-<script src="../templatemo-629-nexus-script.js"></script>
+<script>
+  var interactionScript = document.createElement("script");
+  interactionScript.src = document.documentElement.classList.contains("low-resource")
+    ? "../templatemo-629-nexus-lite.js"
+    : "../templatemo-629-nexus-script.js";
+  document.body.appendChild(interactionScript);
+</script>
 </body>
 </html>

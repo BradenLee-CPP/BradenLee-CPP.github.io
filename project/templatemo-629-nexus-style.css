@@ -824,18 +824,8 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 
 /* ---------- reduced motion: collapse to a calm static document ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .scroll-spacer { display: none; }
-  .zcard {
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 100vh;
-    transform: none !important;
-    opacity: 1 !important;
-  }
   .glass-a, .glass-b, .glass-c, .node-dot, .hero-scroll-hint::after { animation: none !important; }
   .slice, .slice-img, .slice-shade, .slice-reveal, .matrix-img, .matrix-tab p { transition: none !important; }
-  .card-macro, .matrix-right { min-height: 100vh; }
 }
 
 /* Navbar */
@@ -911,7 +901,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   }
 }
 
-/* Low-resource mode keeps the content in normal document flow. */
+/* Low-resource mode preserves the card layout without scroll-driven motion. */
 .low-resource {
   scroll-behavior: auto;
 }
@@ -930,111 +920,35 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   top: auto;
   left: auto;
   width: 100%;
-  height: auto;
-  min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
   transform: none !important;
   opacity: 1 !important;
   will-change: auto;
-  overflow: visible;
 }
 
-.low-resource .card-hero {
-  min-height: 100svh;
-  overflow: hidden;
+.low-resource .college-cursor-follow { display: none; }
+
+.low-resource .college-decor {
+  visibility: visible;
+  cursor: default;
+  touch-action: auto;
 }
 
-.low-resource .glass-shape,
-.low-resource .hero-grid,
-.low-resource .college-decor,
-.low-resource .college-cursor-follow {
-  display: none;
+.low-resource .college-decor img { opacity: 1; }
+
+.low-resource .card-hero > .college-decor:nth-of-type(6) {
+  left: 6%;
+  top: 20%;
 }
 
-.low-resource .hero-scroll-hint::after { display: none; }
-
-.low-resource .card-macro {
-  height: 65svh;
-  min-height: 360px;
-  overflow: hidden;
+.low-resource .card-hero > .college-decor:nth-of-type(7) {
+  top: 22%;
+  right: 6%;
 }
 
-.low-resource .card-fold {
-  min-height: 0;
-  padding-bottom: 24px;
-}
-
-.low-resource .accordion {
-  flex: none;
-  flex-direction: column;
-}
-
-.low-resource .slice {
-  flex: none;
-  min-height: 160px;
-  border-right: 0;
-  border-bottom: 1px solid var(--steel);
-  cursor: pointer;
-}
-
-.low-resource .slice.active {
-  border-left: 4px solid var(--carbon);
-}
-
-.low-resource .slice-img {
-  opacity: 0.3;
-  transform: none;
-}
-
-.low-resource .slice-shade { opacity: 1; }
-
-.low-resource .slice-idle { display: none; }
-
-.low-resource .slice-reveal {
-  position: relative;
-  inset: auto;
-  padding: 24px;
-  opacity: 1;
-  transform: none;
-}
-
-.low-resource .slice-reveal .mono { color: var(--volt); }
-
-.low-resource .card-matrix {
-  min-height: 0;
-  grid-template-columns: 1fr;
-}
-
-.low-resource .matrix-left { padding-bottom: 24px; }
-
-.low-resource .matrix-tab p {
-  max-height: none;
-  overflow: visible;
-  opacity: 1;
-}
-
-.low-resource .matrix-right {
-  min-height: 45svh;
-  overflow: hidden;
-}
-
-.low-resource .matrix-img { transform: none; }
-
-.low-resource .hud {
-  position: relative;
-  background: var(--titanium);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.low-resource .navbar::before {
-  background: #fff;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.low-resource .macro-caption,
-.low-resource .slice-reveal,
-.low-resource .matrix-caption {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
+.low-resource .card-hero > .college-decor:nth-of-type(8) {
+  bottom: 15%;
+  left: 10%;
 }

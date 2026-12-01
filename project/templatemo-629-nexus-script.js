@@ -17,69 +17,6 @@
   var vh = window.innerHeight;
   var ticking = false;
 
-  if (document.documentElement.classList.contains("low-resource")) {
-    var lowSlices = Array.prototype.slice.call(
-      document.querySelectorAll(".slice")
-    );
-    var lowTabs = Array.prototype.slice.call(
-      document.querySelectorAll(".matrix-tab")
-    );
-    var lowPanels = Array.prototype.slice.call(
-      document.querySelectorAll(".matrix-img")
-    );
-    var lowCaption = document.getElementById("matrixCaption");
-    var lowCaptions = {
-      braden: "STUDENT 1 / BRADEN LEE",
-      thien: "STUDENT 2 / THIEN NGUYEN"
-    };
-
-    lowSlices.forEach(function (slice) {
-      slice.addEventListener("click", function () {
-        var active = !slice.classList.contains("active");
-        lowSlices.forEach(function (item) {
-          var selected = item === slice && active;
-          item.classList.toggle("active", selected);
-          item.setAttribute("aria-expanded", selected ? "true" : "false");
-        });
-      });
-    });
-
-    lowTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        var key = tab.getAttribute("data-goto");
-        lowTabs.forEach(function (item) {
-          var selected = item === tab;
-          item.classList.toggle("active", selected);
-          item.setAttribute("aria-selected", selected ? "true" : "false");
-        });
-        lowPanels.forEach(function (panel) {
-          panel.classList.toggle("active", panel.getAttribute("data-panel") === key);
-        });
-        if (lowCaption) {
-          lowCaption.textContent = lowCaptions[key];
-        }
-      });
-    });
-
-    function moveBetweenCards(direction) {
-      var current = 0;
-      var distance = Infinity;
-      cards.forEach(function (card, index) {
-        var topDistance = Math.abs(card.getBoundingClientRect().top);
-        if (topDistance < distance) {
-          distance = topDistance;
-          current = index;
-        }
-      });
-      var next = Math.max(0, Math.min(cards.length - 1, current + direction));
-      cards[next].scrollIntoView();
-    }
-
-    navUp.addEventListener("click", function () { moveBetweenCards(-1); });
-    navDown.addEventListener("click", function () { moveBetweenCards(1); });
-    return;
-  }
-
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 
   /* the z-depth escalator engine */
