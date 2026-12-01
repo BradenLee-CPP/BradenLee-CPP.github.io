@@ -13,10 +13,13 @@
 <script>
   (function () {
     var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var wifiConnection = connection && connection.type === "wifi";
     var slowConnection = connection && (
       connection.saveData ||
-      /^(slow-2g|2g|3g)$/.test(connection.effectiveType || "") ||
-      (typeof connection.downlink === "number" && connection.downlink < 1)
+      (!wifiConnection && (
+        /^(slow-2g|2g)$/.test(connection.effectiveType || "") ||
+        (typeof connection.downlink === "number" && connection.downlink < 0.5)
+      ))
     );
     var lowCpu = typeof navigator.hardwareConcurrency === "number" &&
       navigator.hardwareConcurrency <= 2;
