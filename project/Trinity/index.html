@@ -10,9 +10,42 @@
 <title>AVID III College Project - Trinity</title>
 <meta name="description" content="Design Template Taken From Resources Online. Nexus System Template
   https://templatemo.com/tm-629-nexus-system">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var slowConnection = connection && (
+      connection.saveData ||
+      /^(slow-2g|2g|3g)$/.test(connection.effectiveType || "") ||
+      (typeof connection.downlink === "number" && connection.downlink < 1)
+    );
+    var lowCpu = typeof navigator.hardwareConcurrency === "number" &&
+      navigator.hardwareConcurrency <= 2;
+    var offline = navigator.onLine === false;
+    var lowResource = offline || slowConnection || lowCpu ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (lowResource) {
+      document.documentElement.classList.add("low-resource");
+      return;
+    }
+
+    var fontPreconnect = document.createElement("link");
+    fontPreconnect.rel = "preconnect";
+    fontPreconnect.href = "https://fonts.googleapis.com";
+    document.head.appendChild(fontPreconnect);
+
+    var fontFilePreconnect = document.createElement("link");
+    fontFilePreconnect.rel = "preconnect";
+    fontFilePreconnect.href = "https://fonts.gstatic.com";
+    fontFilePreconnect.crossOrigin = "anonymous";
+    document.head.appendChild(fontFilePreconnect);
+
+    var fontStylesheet = document.createElement("link");
+    fontStylesheet.rel = "stylesheet";
+    fontStylesheet.href = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap";
+    document.head.appendChild(fontStylesheet);
+  })();
+</script>
 <link rel="stylesheet" href="../templatemo-629-nexus-style.css">
 </head>
 <body>
@@ -45,20 +78,20 @@
     <p class="hero-sub">Blah blah introduction to college including full name, location, and public/private status</p>
   </div>
   <div class="college-decor trinity-decoration draggable" role="button" tabindex="0" aria-label="Move college decoration">
-    <img src="../../images/T_heroimage1.jpg" width="1920" height="1165" alt="" draggable="false">
+    <img src="../../images/T_heroimage1.jpg" width="1920" height="1165" alt="" draggable="false" loading="lazy">
   </div>
   <div class="college-decor trinity-decoration draggable" role="button" tabindex="0" aria-label="Move college decoration">
-    <img src="../../images/T_heroimage2.jpg.webp" width="2000" height="1500" alt="" draggable="false">
+    <img src="../../images/T_heroimage2.jpg.webp" width="2000" height="1500" alt="" draggable="false" loading="lazy">
   </div>
   <div class="college-decor trinity-decoration draggable" role="button" tabindex="0" aria-label="Move college decoration">
-    <img src="../../images/T_heroimage3.jpg" width="1280" height="640" alt="" draggable="false">
+    <img src="../../images/T_heroimage3.jpg" width="1280" height="640" alt="" draggable="false" loading="lazy">
   </div>
   <div class="hero-scroll-hint">Scroll to descend</div>
 </section>
 
 <!-- card 2: the engineered image overlay -->
 <section class="zcard card-macro trinity-card-macro" data-card="2">
-  <img class="macro-img" src="../../images/TU_Sign.jpg" alt="Macro view of the Nexus core module">
+  <img class="macro-img" src="../../images/TU_Sign.jpg" alt="Macro view of the Nexus core module" loading="lazy">
   <div class="macro-shade" aria-hidden="true"></div>
   <div class="macro-caption">
     <span class="mono">Campus Life</span>
@@ -74,7 +107,7 @@
   </div>
   <div class="accordion" id="accordion">
     <button class="slice" type="button" aria-expanded="false">
-      <img class="slice-img" src="../../images/card3_1.jpg.webp" alt="Answer sheet being filled in">
+      <img class="slice-img" src="../../images/card3_1.jpg.webp" alt="Answer sheet being filled in" loading="lazy">
       <div class="slice-shade" aria-hidden="true"></div>
       <div class="slice-idle">
         <span class="slice-num">A.01</span>
@@ -88,7 +121,7 @@
       </div>
     </button>
     <button class="slice" type="button" aria-expanded="false">
-      <img class="slice-img" src="../../images/card3_2.jpg.webp" alt="ACT-branded answer sheet with a pencil">
+      <img class="slice-img" src="../../images/card3_2.jpg.webp" alt="ACT-branded answer sheet with a pencil" loading="lazy">
       <div class="slice-shade" aria-hidden="true"></div>
       <div class="slice-idle">
         <span class="slice-num">A.02</span>
@@ -102,7 +135,7 @@
       </div>
     </button>
     <button class="slice" type="button" aria-expanded="false">
-      <img class="slice-img" src="../../images/card3_3.svg.webp" alt="Illustration of student figures">
+      <img class="slice-img" src="../../images/card3_3.svg.webp" alt="Illustration of student figures" loading="lazy">
       <div class="slice-shade" aria-hidden="true"></div>
       <div class="slice-idle">
         <span class="slice-num">A.03</span>
@@ -116,7 +149,7 @@
       </div>
     </button>
     <button class="slice" type="button" aria-expanded="false">
-      <img class="slice-img" src="../../images/card3_4.jpg" alt="Students playing indoor hockey">
+      <img class="slice-img" src="../../images/card3_4.jpg" alt="Students playing indoor hockey" loading="lazy">
       <div class="slice-shade" aria-hidden="true"></div>
       <div class="slice-idle">
         <span class="slice-num">A.04</span>
@@ -130,7 +163,7 @@
       </div>
     </button>
     <button class="slice" type="button" aria-expanded="false">
-      <img class="slice-img" src="../../images/card3_5.jpeg" alt="Tuition, fees, and other costs label">
+      <img class="slice-img" src="../../images/card3_5.jpeg" alt="Tuition, fees, and other costs label" loading="lazy">
       <div class="slice-shade" aria-hidden="true"></div>
       <div class="slice-idle">
         <span class="slice-num">A.05</span>
@@ -162,8 +195,8 @@
     </div>
   </div>
   <div class="matrix-right">
-    <img class="matrix-img active" data-panel="braden" src="../../images/card4_Braden.png" alt="Braden Lee">
-    <img class="matrix-img" data-panel="thien" src="../../images/card4_Thien.png" alt="Thien Nguyen">
+    <img class="matrix-img active" data-panel="braden" src="../../images/card4_Braden.png" alt="Braden Lee" loading="lazy">
+    <img class="matrix-img" data-panel="thien" src="../../images/card4_Thien.png" alt="Thien Nguyen" loading="lazy">
     <div class="matrix-img-shade" aria-hidden="true"></div>
     <div class="matrix-caption" id="matrixCaption">STUDENT 1 / BRADEN LEE</div>
   </div>

@@ -910,3 +910,131 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
     height: 22px;
   }
 }
+
+/* Low-resource mode keeps the content in normal document flow. */
+.low-resource {
+  scroll-behavior: auto;
+}
+
+.low-resource *,
+.low-resource *::before,
+.low-resource *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.low-resource .scroll-spacer { display: none; }
+
+.low-resource .zcard {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  min-height: 100svh;
+  transform: none !important;
+  opacity: 1 !important;
+  will-change: auto;
+  overflow: visible;
+}
+
+.low-resource .card-hero {
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.low-resource .glass-shape,
+.low-resource .hero-grid,
+.low-resource .college-decor,
+.low-resource .college-cursor-follow {
+  display: none;
+}
+
+.low-resource .hero-scroll-hint::after { display: none; }
+
+.low-resource .card-macro {
+  height: 65svh;
+  min-height: 360px;
+  overflow: hidden;
+}
+
+.low-resource .card-fold {
+  min-height: 0;
+  padding-bottom: 24px;
+}
+
+.low-resource .accordion {
+  flex: none;
+  flex-direction: column;
+}
+
+.low-resource .slice {
+  flex: none;
+  min-height: 160px;
+  border-right: 0;
+  border-bottom: 1px solid var(--steel);
+  cursor: pointer;
+}
+
+.low-resource .slice.active {
+  border-left: 4px solid var(--carbon);
+}
+
+.low-resource .slice-img {
+  opacity: 0.3;
+  transform: none;
+}
+
+.low-resource .slice-shade { opacity: 1; }
+
+.low-resource .slice-idle { display: none; }
+
+.low-resource .slice-reveal {
+  position: relative;
+  inset: auto;
+  padding: 24px;
+  opacity: 1;
+  transform: none;
+}
+
+.low-resource .slice-reveal .mono { color: var(--volt); }
+
+.low-resource .card-matrix {
+  min-height: 0;
+  grid-template-columns: 1fr;
+}
+
+.low-resource .matrix-left { padding-bottom: 24px; }
+
+.low-resource .matrix-tab p {
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
+}
+
+.low-resource .matrix-right {
+  min-height: 45svh;
+  overflow: hidden;
+}
+
+.low-resource .matrix-img { transform: none; }
+
+.low-resource .hud {
+  position: relative;
+  background: var(--titanium);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.low-resource .navbar::before {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.low-resource .macro-caption,
+.low-resource .slice-reveal,
+.low-resource .matrix-caption {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
