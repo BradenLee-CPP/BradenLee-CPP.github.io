@@ -11,6 +11,7 @@
   --graphite: #CD0D2B; /* deep graphite grey with a whisper of green */
   --white: #FFFFFF;
   --hud-h: 60px;
+  --navbar-h: 64px;
   --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -45,6 +46,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   width: 100vw;
   height: 100vh;
   height: 100svh;
+  padding-top: var(--navbar-h);
   transform-origin: top center;
   will-change: transform, opacity;
   overflow: hidden;
@@ -53,7 +55,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 .zcard[data-card="1"] { z-index: 10; }
 .zcard[data-card="2"] { z-index: 20; transform: translateY(100%); }
 .zcard[data-card="3"] { z-index: 30; transform: translateY(100%); }
-.zcard[data-card="4"] { z-index: 40; transform: translateY(100%); }
+.zcard[data-card="4"] { z-index: 40; transform: translateY(100%); padding-top: 0; }
 
 /* ---------- card 1: the floating hero ---------- */
 .card-hero {
@@ -389,6 +391,11 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
+}
+
+.wabash-card-macro .macro-caption h2 {
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.2;
 }
 
 .trinity-card-macro .macro-caption h2 {
@@ -814,6 +821,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   .macro-caption { left: 24px; right: 24px; max-width: none; bottom: 24px; }
   .macro-caption .mono { font-size: 11px; margin-bottom: 8px; }
   .macro-caption h2 { font-size: clamp(18px, 5vw, 24px); line-height: 1.15; }
+  .wabash-card-macro .macro-caption h2 { font-size: clamp(16px, 4vw, 21px); line-height: 1.2; }
   .trinity-card-macro .macro-caption { left: 12px; right: 12px; }
   .trinity-card-macro .macro-caption h2 { font-size: clamp(15px, 4vw, 20px); line-height: 1.2; }
   .accordion { flex-direction: column; }
@@ -863,8 +871,10 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 
 /* Navbar */
 .navbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
   isolation: isolate;
   padding: 4px 0;
@@ -919,6 +929,8 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 }
 
 @media (max-width: 670px) {
+  :root { --navbar-h: 52px; }
+
   .navbar .nav-container {
     padding: 0 8px;
   }
