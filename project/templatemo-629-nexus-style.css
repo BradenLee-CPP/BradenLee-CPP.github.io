@@ -391,6 +391,11 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   line-height: 1.1;
 }
 
+.trinity-card-macro .macro-caption h2 {
+  font-size: clamp(36px, 2vw, 50px);
+  line-height: 1.2;
+}
+
 /* ---------- card 3: the kinetic accordion fold ---------- */
 .card-fold { background: var(--white); display: flex; flex-direction: column; }
 
@@ -809,6 +814,8 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   .macro-caption { left: 24px; right: 24px; max-width: none; bottom: 24px; }
   .macro-caption .mono { font-size: 11px; margin-bottom: 8px; }
   .macro-caption h2 { font-size: clamp(18px, 5vw, 24px); line-height: 1.15; }
+  .trinity-card-macro .macro-caption { left: 12px; right: 12px; }
+  .trinity-card-macro .macro-caption h2 { font-size: clamp(15px, 4vw, 20px); line-height: 1.2; }
   .accordion { flex-direction: column; }
   .slice { border-right: none; border-bottom: 1px solid var(--steel); }
   .slice:last-child { border-bottom: none; }
